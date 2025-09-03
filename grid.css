@@ -1,0 +1,130 @@
+/* Container for the Grid */
+.grid-section {
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Grid Item Styles */
+  .grid-item {
+    background-color: transparent;
+    color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    flex-direction: column; /* vertical layout */
+    align-items: flex-start;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    border: none;
+    width: 100%;
+  }
+  
+  /* Ensure text stays aligned with left edge */
+  .grid-text {
+    width: 100%;
+  }
+  
+  /* Logo Styles */
+  .logo {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 1rem; /* spacing between logo and heading */
+    object-fit: contain;
+  }
+  
+  /* Placeholder for spacing if no logo */
+  .logo-spacer {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 1rem;
+  }
+  
+  /* Heading Styles */
+  .main-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 200;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-align: left;
+  }
+  
+  /* Description Styles */
+  .description {
+    font-family: 'Raleway', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: white;
+    text-align: left;
+  }
+  
+  /* Hover Effect */
+  .grid-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .grid-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .logo {
+      width: 30px;
+      height: 30px;
+    }
+  
+    .main-heading {
+      font-size: 1.2rem;
+    }
+  
+    .description {
+      font-size: 0.9rem;
+    }
+  
+    .logo-spacer {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .grid-container {
+      grid-template-columns: 1fr;
+    }
+  
+    .logo {
+      width: 40px;
+      height: 40px;
+    }
+  
+    .main-heading {
+      font-size: 1rem;
+    }
+  
+    .description {
+      font-size: 0.85rem;
+    }
+  
+    .logo-spacer {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  
