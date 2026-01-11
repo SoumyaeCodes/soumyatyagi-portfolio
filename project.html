@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumyae Tyagi | Project Archive</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📋</text></svg>">
+
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & THEME
+           ========================================= */
+        :root {
+            /* DEFAULT: BLACK THEME */
+            --bg-color: #000000;
+            --bg-card: #111111;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            
+            /* Accents */
+            --accent-primary: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.4);
+            --accent-secondary: #333333;
+            --accent-tertiary: #555555;
+            
+            /* CRT Colors */
+            --crt-scanline: rgba(255, 255, 255, 0.05);
+            
+            /* Fonts */
+            --font-head: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+            
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* LIGHT THEME */
+        body.theme-light {
+            --bg-color: #ffffff;
+            --bg-card: #f4f4f4;
+            --text-main: #000000;
+            --text-muted: #555555;
+            --accent-primary: #000000;
+            --accent-glow: rgba(0, 0, 0, 0.2);
+            --accent-secondary: #cccccc;
+            --accent-tertiary: #888888;
+            --crt-scanline: rgba(0, 0, 0, 0.06);
+        }
+
+        html, body { overflow-x: hidden; width: 100%; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* =========================================
+           2. UTILITIES & SHARED UI
+           ========================================= */
+        
+        /* Random Sidebar */
+        #random-letter-sidebar {
+            position: fixed; top: 0; left: 2rem; height: 100vh; writing-mode: vertical-rl;
+            text-orientation: mixed; font-family: var(--font-code); font-size: 14px;
+            color: var(--text-main); opacity: 0.15; letter-spacing: 2px; z-index: 5;
+            pointer-events: none; user-select: none; padding-top: 2rem;
+        }
+
+        /* Theme Toggle */
+        .theme-btn {
+            position: fixed; top: 2rem; right: 2rem; z-index: 20000;
+            background: var(--bg-card); border: 2px solid var(--text-main);
+            color: var(--text-main); padding: 0.5rem 1rem; cursor: pointer;
+            transition: all 0.3s; font-family: var(--font-code);
+            text-transform: uppercase; font-weight: 700; border-radius: 4px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .theme-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+        /* Toast Notification */
+        #toast-container { position: fixed; top: 5rem; right: 2rem; z-index: 20001; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto; background: var(--bg-card); border: 1px solid var(--text-main);
+            color: var(--text-main); padding: 1rem 1.5rem; font-family: var(--font-code);
+            font-size: 0.9rem; min-width: 250px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transform: translateX(120%); transition: transform 0.4s var(--ease-out);
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* Content Wrapper */
+        .content-wrapper { 
+            position: relative; 
+            z-index: 10001; 
+            width: 100%; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 2rem 0 4rem; 
+            min-height: 100vh; 
+        }
+        
+        /* CRT Overlay */
+        .crt-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.06));
+            background-size: 100% 3px, 3px 100%; pointer-events: none; z-index: 9999;
+            animation: flicker 0.15s infinite;
+        }
+        @keyframes flicker { 0% { opacity: 0.98; } 50% { opacity: 0.92; } 100% { opacity: 0.98; } }
+
+        /* Loader */
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+        .loader-text { font-family: var(--font-head); font-size: 2rem; letter-spacing: 5px; color: var(--text-main); margin-bottom: 20px; text-transform: uppercase; }
+        .loader-bar-bg { width: 200px; height: 2px; background: #222; }
+        .loader-bar-fill { width: 0%; height: 100%; background: var(--text-main); transition: width 0.2s; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* Backgrounds */
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -2; opacity: 0.4; }
+        .ring-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100vw; height: 100vh; pointer-events: none; z-index: -1; display: flex; justify-content: center; align-items: center; }
+        .ring { position: absolute; border-radius: 50%; border: 1px solid #222; transform-origin: center; }
+        .ring-1 { width: 60vw; height: 60vw; border-color: rgba(255,255,255,0.1); border-left: 4px solid var(--text-main); }
+        .ring-2 { width: 50vw; height: 50vw; border-color: rgba(200,200,200,0.05); border-right: 4px solid var(--text-muted); }
+        .ring-3 { width: 40vw; height: 40vw; border: 2px dashed #333; }
+
+        /* =========================================
+           3. PAGE SPECIFIC STYLES (ARCHIVE)
+           ========================================= */
+        
+        .page-header {
+            padding-top: 140px; padding-bottom: 2rem;
+            display: flex; 
+            justify-content: center;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--accent-secondary); 
+            margin-bottom: 3rem;
+            
+            position: relative; 
+        }
+
+        .page-title h1 { font-size: 3.5rem; line-height: 1; margin-bottom: 0.5rem; text-align: center; }
+        .page-title span { color: var(--text-muted); font-family: var(--font-code); letter-spacing: 1px; text-align: center; display: block; }
+
+        /* Navigation Button - BACK BUTTON */
+        .nav-btn {
+            position: fixed;
+            top: 2rem; 
+            left: 4rem; 
+            
+            background: transparent; border: 1px solid var(--text-main); 
+            color: var(--text-main);
+            padding: 0.8rem 1.5rem; font-family: var(--font-code); 
+            text-transform: uppercase;
+            cursor: pointer; transition: all 0.3s; 
+            font-size: 0.9rem; display: inline-flex; 
+            align-items: center; gap: 10px;
+            
+            z-index: 99999; 
+            background-color: rgba(0,0,0,0.4); 
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+        }
+        
+        body.theme-light .nav-btn { background-color: rgba(255,255,255,0.8); }
+
+        .nav-btn:hover { background: var(--text-main); color: var(--bg-color); transform: translateX(-5px); }
+
+        /* Filters */
+        .filter-container { display: flex; gap: 1rem; margin-bottom: 3rem; justify-content: center; flex-wrap: wrap; }
+        .filter-btn {
+            background: transparent; border: 1px solid var(--accent-secondary); color: var(--text-muted);
+            padding: 0.6rem 1.8rem; font-family: var(--font-code); font-size: 0.85rem; cursor: pointer; transition: 0.3s; text-transform: uppercase;
+        }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--text-main); color: var(--text-main); background: var(--bg-card); }
+
+        /* Grid */
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2.5rem; width: 100%; margin-bottom: 5rem; }
+        
+        /* Card - UPDATED FOR FLOATING TAGS */
+        .archive-card {
+            background: var(--bg-card); border: 1px solid var(--accent-secondary);
+            display: flex; flex-direction: column; 
+            overflow: visible; /* CRITICAL: Allow overflow for absolute tags */
+            transition: 0.3s; position: relative; /* CRITICAL: Context for absolute tags */
+            min-height: 400px;
+        }
+        .archive-card:hover { transform: translateY(-8px); border-color: var(--accent-primary); box-shadow: 0 15px 40px rgba(0,0,0,0.5); z-index: 2; }
+        
+        .card-image-placeholder {
+            width: 100%; height: 200px; background: #333333c6;
+            display: flex; justify-content: center; align-items: center;
+            border-bottom: 1px solid var(--accent-secondary); position: relative; 
+            overflow: hidden; /* Keep image clipped */
+        }
+        .card-image-placeholder i { font-size: 5rem; color: var(--accent-tertiary); transition: 0.4s; z-index: 1; }
+        .archive-card:hover .card-image-placeholder i { color: var(--accent-primary); transform: scale(1.1); }
+        
+        /* Scanline effect on card image */
+        .card-image-placeholder::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0,0,0,0.3) 50%); background-size: 100% 4px; pointer-events: none;
+        }
+
+        .archive-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+        
+        /* FLOATING TAGS CONTAINER - STICKER EFFECT */
+        .archive-tags {
+            /* Absolute positioning to float outside card */
+            position: absolute;
+            top: -14px; /* Move Up */
+            right: 15px; /* Move Right */
+            
+            z-index: 10; /* Sit above card border */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+            max-width: calc(100% - 20px); /* Prevent extending too far left */
+        }
+        
+        /* Individual Tag Pill */
+        .archive-tag {
+            background: var(--accent-primary); /* High contrast background */
+            color: var(--bg-color); /* Inverted text */
+            border: 1px solid var(--text-main);
+            
+            font-size: 0.7rem; 
+            font-family: var(--font-code);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        
+        .archive-title { font-size: 1.5rem; color: var(--text-main); font-family: var(--font-head); margin-bottom: 0.8rem; margin-top: 0.5rem; }
+        .archive-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
+        
+        .archive-actions { margin-top: auto; display: flex; gap: 1rem; }
+        .btn-small { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+        .btn-github { border-color: var(--accent-secondary); color: var(--text-muted); }
+        .btn-github:hover { border-color: var(--text-main); color: var(--text-main); }
+
+        /* =========================================
+           4. MODAL STYLES
+           ========================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 100002;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content {
+            background: var(--bg-card); width: 90%; max-width: 850px; max-height: 90vh;
+            border: 1px solid var(--text-main); position: relative; display: flex; flex-direction: column;
+            box-shadow: 0 0 60px rgba(255,255,255,0.1); overflow: hidden;
+            transform: translateY(30px); transition: 0.3s;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+
+        .modal-header {
+            padding: 2rem; border-bottom: 1px solid var(--accent-secondary);
+            display: flex; justify-content: space-between; align-items: flex-start;
+            background: rgba(255,255,255,0.03);
+        }
+        .modal-close { background: none; border: none; color: var(--text-main); font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
+        .modal-close:hover { color: var(--accent-glow); transform: rotate(90deg); }
+        
+        .modal-body { padding: 2.5rem; overflow-y: auto; }
+        .modal-body h3 { color: var(--text-main); margin-top: 2rem; margin-bottom: 1rem; font-size: 1.2rem; border-left: 3px solid var(--accent-primary); padding-left: 1rem; }
+        .modal-body p, .modal-body li { color: var(--text-muted); line-height: 1.7; font-size: 1rem; }
+        
+        /* Stack in Modal */
+        .modal-stack { 
+            display: flex; 
+            gap: 0.8rem; 
+            flex-wrap: wrap; 
+            margin-top: 1rem; 
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        .modal-stack span { background: var(--accent-secondary); color: var(--text-main); padding: 5px 12px; font-family: var(--font-code); font-size: 0.85rem; border: 1px solid var(--accent-tertiary); }
+
+        .modal-body ul { margin-left: 1.5rem; margin-top: 0.5rem; list-style-position: inside; }
+        
+        /* Footer Links in Modal */
+        .modal-footer-links {
+            margin-top: 3rem; 
+            padding-top: 2rem; 
+            border-top: 1px solid var(--accent-secondary); 
+            display: flex; 
+            justify-content: center; /* Centered alignment */
+            gap: 1.5rem; 
+            flex-wrap: wrap;
+        }
+
+        /* =========================================
+           5. RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .archive-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            /* Hide floating tags on mobile to prevent overlap issues */
+            .archive-tags {
+                display: none; 
+            }
+
+            /* Content Padding */
+            .content-wrapper { padding: 0 1.5rem 0 3rem; }
+            
+            /* Sidebar */
+            #random-letter-sidebar { left: 0.5rem; font-size: 10px; opacity: 0.1; }
+            
+            /* Header */
+            .page-header { padding-top: 100px; }
+            .page-title h1 { font-size: 2.5rem; }
+            
+            /* Back Button on Mobile */
+            .nav-btn { left: 1.5rem; }
+            
+            /* Grid */
+            .archive-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            
+            /* Card */
+            .card-image-placeholder { height: 160px; }
+            .card-image-placeholder i { font-size: 3.5rem; }
+            .archive-content { padding: 1.5rem; }
+            
+            /* Filters */
+            .filter-container { gap: 0.5rem; }
+            .filter-btn { padding: 0.5rem 1rem; font-size: 0.75rem; }
+            
+            /* Modal */
+            .modal-content { width: 95%; }
+            .modal-header { padding: 1.5rem; }
+            .modal-body { padding: 1.5rem; }
+            
+            /* Modal Stack - Stack vertical on small screens */
+            .modal-stack { flex-direction: row; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .content-wrapper { padding: 0 1rem 0 2rem; }
+            .page-title h1 { font-size: 2rem; }
+            .card-image-placeholder { height: 140px; }
+            .archive-actions { flex-direction: column; }
+            .archive-actions button { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader">
+        <div class="loader-text">LOADING ARCHIVE...</div>
+        <div class="loader-bar-bg">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-container"></div>
+
+    <!-- SIDEBAR & TOGGLE -->
+    <div id="random-letter-sidebar"></div>
+    
+    <!-- BACK BUTTON (Fixed Position) -->
+    <a href="index.html" class="nav-btn">
+        <i class="fas fa-arrow-left"></i> Back to Main
+    </a>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
+        <i class="fas fa-sun"></i>
+        <span>B/W</span>
+    </button>
+
+    <!-- CRT & BACKGROUND -->
+    <div class="crt-overlay"></div>
+    <div id="canvas-container"></div>
+    <div class="ring-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+        
+        <!-- Header -->
+        <div class="page-header">
+            <div class="page-title">
+                <h1>PROJECT_ARCHIVE</h1>
+                <span>// SHOWCASING 5 DEPLOYMENTS</span>
+            </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All Systems</button>
+            <button class="filter-btn" onclick="filterProjects('ml', this)">AI / ML</button>
+            <button class="filter-btn" onclick="filterProjects('data', this)">Data Eng</button>
+            <button class="filter-btn" onclick="filterProjects('cloud', this)">Cloud / DevOps</button>
+        </div>
+
+        <!-- The Grid -->
+        <div class="archive-grid" id="archive-grid">
+            <!-- Javascript will populate this -->
+        </div>
+
+    </div>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title" style="font-family:var(--font-head); font-size:2rem; margin-bottom:0.2rem;">Project Title</h2>
+                    <span id="modal-category" style="font-family:var(--font-code); font-size:0.8rem; color:var(--accent-primary); border:1px solid var(--accent-secondary); padding:2px 6px; text-transform:uppercase;">Category</span>
+                </div>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-stack" id="modal-stack">
+                    <!-- Tags go here -->
+                </div>
+                
+                <h3>Project Overview</h3>
+                <p id="modal-desc">Description goes here...</p>
+                
+                <h3>Key Features</h3>
+                <ul id="modal-features">
+                    <!-- Features go here -->
+                </ul>
+
+                <!-- Footer Links - Centered Alignment -->
+                <div class="modal-footer-links">
+                    <!-- <a href="#" class="nav-btn" style="position: relative; top: auto; left: auto; z-index: auto;" onclick="showToast('Redirecting to Live Demo...')">Live Demo</a> -->
+                    
+                    <!-- Added ID for dynamic linking -->
+                    <a id="modal-github-link" href="#" class="nav-btn btn-github" style="position: relative; top: auto; left: auto; z-index: auto;" onclick="showToast('Redirecting to GitHub...')"><i class="fab fa-github"></i> Source Code</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // =========================================
+        // DATA: PROJECTS (5 ITEMS) WITH GITHUB URLS
+        // =========================================
+        const projectsData = [
+            {
+                id: 1,
+                title: "Verta (e-Commerce RAG)",
+                category: "ml",
+                icon: "fa-robot",
+                desc: "Optimized a retrieval-augmented generative chatbot for e-commerce queries using GCP, LangGraph, FAISS, PostgreSQL, Groq, and FastAPI. Reduced response time from 5.56s to 3.25s with 96% answer accuracy.",
+                stack: ["GCP", "LangGraph", "FAISS", "PostgreSQL", "Groq", "FastAPI"],
+                features: [
+                    "Implemented RAG pipeline with LangGraph orchestration",
+                    "Achieved 96% answer accuracy through semantic caching",
+                    "Optimized vector database search reducing latency by 40%"
+                ],
+                github: "https://github.com/SoumyaeCodes/verta-chatbot"
+            },
+            {
+                id: 2,
+                title: "Credit Fraud Detection",
+                category: "ml",
+                icon: "fa-shield-alt",
+                desc: "Developed an unsupervised ML pipeline with contrastive learning, k-means, and Isolation Forest for fraud detection. Deployed a fault-tolerant AWS pipeline using SageMaker, EKS, Step Functions, and Kafka.",
+                stack: ["AWS SageMaker", "EKS", "Step Functions", "Kafka", "Python"],
+                features: [
+                    "Achieved 93% detection accuracy using unsupervised learning",
+                    "Built event-driven architecture with Kafka streaming",
+                    "Ensured zero downtime with K8s orchestration"
+                ],
+                github: "https://github.com/SoumyaeCodes/RISK-ASSESSMENT-USING-FEATURE-EXTRACTION"
+            },
+            {
+                id: 3,
+                title: "StockLensAI",
+                category: "data",
+                icon: "fa-chart-line",
+                desc: "End-to-end AI-driven financial analytics platform leveraging statistical finance models, time-series forecasting, and LLM-based RAG insights. Built cloud-deployed MLOps pipelines for real-time market intelligence.",
+                stack: ["Python", "LLMs", "RAG", "Time-Series", "MLOps"],
+                features: [
+                    "Integrated ARIMA & LSTM models for price prediction",
+                    "Built RAG system for analyzing financial news sentiment",
+                    "Real-time dashboard updates via WebSocket"
+                ],
+                github: "https://github.com/SoumyaeCodes/StockLensAI"
+            },
+            {
+    id: 4,
+    title: "Detection of Pancreatic Ductal Adenocarcinoma",
+    category: "machine-learning",
+    icon: "fa-microscope",
+    desc: "Deep learning–based computer vision system for detecting Pancreatic Ductal Adenocarcinoma (PDA) from whole slide histopathology images using optimized transfer learning pipelines.",
+    stack: ["Python", "PyTorch", "OpenCV", "CNN", "Transfer Learning", "Whole Slide Imaging"],
+    features: [
+        "End-to-end deep learning pipeline for whole slide image analysis",
+        "Tiling, rescaling, and filtering of high-resolution pathology images",
+        "Tile scoring and selection for high-confidence PDA detection",
+        "Optimized transfer learning model achieving 96% detection accuracy"
+    ],
+    github: "https://drive.google.com/file/d/17xZcDbiNfuOTK46-rqtECzu-UkBGbaLl/view?usp=sharing"
+},
+            {
+    id: 5,
+    title: "Spam IO",
+    category: "machine-learning",
+    icon: "fa-shield-alt",
+    desc: "Multimodal spam classification system leveraging both text and image data. Combines content-based and non-content-based features with ensemble learning to achieve state-of-the-art performance.",
+    stack: ["Python", "PyTorch", "TensorFlow", "CNN", "SVM", "Scikit-learn"],
+    features: [
+        "Multimodal spam detection using text and image inputs",
+        "Ensemble learning combining SVMs and fine-tuned CNN models",
+        "Feature engineering for content-based and non-content-based signals",
+        "Achieved 99.15% classification accuracy, outperforming existing approaches"
+    ],
+    github: "https://drive.google.com/file/d/1M6VVXr5hZZPRTxFui0hgsrabwHvJ12Al/view?usp=sharing"
+},
+{
+    id: 6,
+    title: "Enhancing Visual Question Answering Models",
+    category: "machine-learning",
+    icon: "fa-eye",
+    desc: "Multimodal Visual Question Answering (VQA) system integrating advanced natural language processing and computer vision models to improve reasoning and answer accuracy on the DAQUAR dataset.",
+    stack: ["Python", "PyTorch", "BERT", "Vision Transformer", "GIT-base-COCO", "Multimodal Learning"],
+    features: [
+        "LLM-based VQA system combining BERT for language understanding and ViT for visual perception",
+        "Multimodal fusion architecture for joint image–text reasoning",
+        "Ensemble learning strategies to improve prediction robustness",
+        "Custom input processing with prompt engineering and synonym expansion",
+        "Improved accuracy on the DAQUAR benchmark dataset"
+    ],
+    github: "https://github.com/SoumyaeCodes/ENHANCING-VISUAL-QUESTION-ANSWERING-MODELS"
+}
+
+
+        ];
+
+        // =========================================
+        // UTILS
+        // =========================================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas fa-info-circle"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Sidebar Logic
+        const sidebar = document.getElementById('random-letter-sidebar');
+        const chars = '0123456789ABCDEF{}[]<>?/+_%&*';
+        setInterval(() => {
+            let text = '';
+            for(let i=0; i<40; i++) text += chars.charAt(Math.floor(Math.random() * chars.length));
+            sidebar.textContent = text;
+        }, 100);
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        let particleMaterial;
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('theme-light');
+            const isLight = body.classList.contains('theme-light');
+            themeBtn.querySelector('i').className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+            if(particleMaterial) particleMaterial.color.setHex(isLight ? 0x000000 : 0xffffff);
+        });
+
+        // =========================================
+        // ARCHIVE RENDERING LOGIC
+        // =========================================
+        const grid = document.getElementById('archive-grid');
+
+        function renderProjects(filter) {
+            grid.innerHTML = '';
+            
+            projectsData.forEach(project => {
+                if (filter !== 'all' && project.category !== filter) return;
+
+                const card = document.createElement('div');
+                card.className = 'archive-card';
+                
+                // Create Stack Tags HTML for floating stickers
+                const stackTagsHTML = project.stack.map(item => `<span class="archive-tag">${item}</span>`).join('');
+
+                card.innerHTML = `
+                    <!-- FLOATING TAGS (Stickers) -->
+                    <div class="archive-tags">
+                        ${stackTagsHTML}
+                    </div>
+
+                    <div class="card-image-placeholder">
+                        <i class="fas ${project.icon}"></i>
+                    </div>
+                    <div class="archive-content">
+                        <h3 class="archive-title">${project.title}</h3>
+                        <p class="archive-desc">${project.desc}</p>
+                        <div class="archive-actions">
+                            <button class="nav-btn btn-small" style="position: relative; top: auto; left: auto; z-index: auto;" onclick="openModal(${project.id})">View Details</button>
+                            <!-- Dynamic GitHub Link -->
+                            <a href="${project.github}" target="_blank" class="nav-btn btn-small btn-github" style="position: relative; top: auto; left: auto; z-index: auto;">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                // Entrance Animation
+                gsap.fromTo(card, 
+                    { y: 30, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.5, delay: 0.1, ease: "power2.out" }
+                );
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            gsap.to('.archive-card', {
+                opacity: 0, 
+                y: 20, 
+                duration: 0.3, 
+                onComplete: () => renderProjects(category)
+            });
+        }
+
+        // =========================================
+        // MODAL LOGIC
+        // =========================================
+        const modal = document.getElementById('project-modal');
+
+        function openModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-desc').textContent = project.desc;
+            
+            // Update Modal Stack
+            const stackContainer = document.getElementById('modal-stack');
+            stackContainer.innerHTML = project.stack.map(s => `<span>${s}</span>`).join('');
+            
+            // Update Modal Features
+            const featuresContainer = document.getElementById('modal-features');
+            featuresContainer.innerHTML = project.features.map(f => `<li>${f}</li>`).join('');
+
+            // Dynamic Link Update for Modal GitHub
+            const modalLink = document.getElementById('modal-github-link');
+            if(modalLink) {
+                modalLink.href = project.github;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // =========================================
+        // INITIALIZATION & ANIMATIONS
+        // =========================================
+        window.addEventListener('load', () => {
+            // Loader Animation
+            const tl = gsap.timeline();
+            tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+              .to('.loader-text', { opacity: 0, duration: 0.5 })
+              .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
+              .add(() => {
+                  renderProjects('all'); // Initial Render
+              }, "-=0.2");
+
+            // Header Animation
+            gsap.from(".page-header > *", {
+                y: 30, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out", delay: 1.8
+            });
+            
+            // Filter Buttons Animation
+            gsap.from(".filter-btn", {
+                scale: 0.8, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.7)", delay: 2.2
+            });
+
+            // Rings Parallax (Subtle)
+            gsap.to(".ring-1", { rotate: 360, duration: 60, repeat: -1, ease: "none" });
+            gsap.to(".ring-2", { rotate: -360, duration: 80, repeat: -1, ease: "none" });
+        });
+
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 700;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 15;
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        particleMaterial = new THREE.PointsMaterial({ size: 0.03, color: 0xffffff, transparent: true, opacity: 0.4 });
+        const particlesMesh = new THREE.Points(particlesGeometry, particleMaterial);
+        scene.add(particlesMesh);
+        camera.position.z = 3;
+
+        let mouseX = 0; let mouseY = 0;
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+            particlesMesh.rotation.y = elapsedTime * 0.05;
+            particlesMesh.rotation.x = mouseY * 0.2;
+            particlesMesh.rotation.y += mouseX * 0.2;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

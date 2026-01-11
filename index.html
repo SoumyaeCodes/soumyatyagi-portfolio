@@ -1,635 +1,1790 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soumyae Tyagi</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumyae Tyagi | AI Engineer & Data Scientist</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💻</text></svg>">
 
 
-  <link rel="icon" href="images/icon.jpg" type="image/x-icon" />
-  <link rel="stylesheet" href="education.css" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="style2.css" />
-  <link rel="stylesheet" href="grid.css" />
-  <link rel="stylesheet" href="work-experience.css" />
-  <link rel="stylesheet" href="publications.css" />
-  <link rel="stylesheet" href="footer.css" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <meta name="description" content="Soumyae Tyagi's personal website. Learn about my skills, projects, and more.">
-  <meta name="keywords" content="web developer, designer, portfolio, projects, skills">
-  <link href="https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@200;400;700&display=swap" rel="stylesheet">
+    
 
-  
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET (DARK THEME DEFAULT)
+           ========================================= */
+        :root {
+            /* DEFAULT: BLACK THEME (From your snippet) */
+            --bg-color: #000000;           /* Pure Black */
+            --bg-card: #111111;            /* Very Dark Gray for Cards */
+            --text-main: #ffffff;           /* White */
+            --text-muted: #888888;          /* Medium Gray */
+            
+            /* Primary Accents (White/Light) */
+            --accent-primary: #ffffff;       /* White */
+            --accent-glow: rgba(255, 255, 255, 0.4); 
+            
+            /* Secondary Accents (Dark/Gray) */
+            --accent-secondary: #333333;     /* Dark Gray */
+            --accent-tertiary: #555555;    /* Medium Gray */
+            
+            /* CRT Colors (Black/White Scanlines) */
+            --crt-scanline: rgba(255, 255, 255, 0.05); 
+            --crt-flicker: rgba(255, 255, 255, 0.03);
+            
+            --font-head: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+            
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        }
 
+        /* LIGHT THEME (Applied via JS Class) */
+        body.theme-light {
+            /* OVERRIDES FOR WHITE MODE */
+            --bg-color: #ffffff;           /* Pure White */
+            --bg-card: #f4f4f4;            /* Light Gray */
+            --text-main: #000000;           /* Black */
+            --text-muted: #555555;          /* Dark Gray */
+            
+            --accent-primary: #000000;       /* Black */
+            --accent-glow: rgba(0, 0, 0, 0.2); /* Black Shadow */
+            
+            --accent-secondary: #cccccc;     /* Light Gray */
+            --accent-tertiary: #888888;    /* Medium Gray */
+            
+            --crt-scanline: rgba(0, 0, 0, 0.06); 
+            --crt-flicker: rgba(255, 255, 255, 0.05);
+        }
 
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s, color 0.5s; /* Smooth Theme Switch */
+        }
 
+        /* =========================================
+           2. RANDOM LETTER SIDEBAR
+           ========================================= */
+        #random-letter-sidebar {
+            position: fixed;
+            top: 0;
+            left: 2rem; /* Positioned on left margin */
+            height: 100vh;
+            writing-mode: vertical-rl; /* Vertical Text */
+            text-orientation: mixed;
+            font-family: var(--font-code);
+            font-size: 14px;
+            color: var(--text-main); /* Uses theme text color */
+            opacity: 0.15; /* Subtle opacity */
+            letter-spacing: 2px;
+            z-index: 5;
+            pointer-events: none; /* Click through */
+            user-select: none;
+            padding-top: 2rem;
+        }
 
+        /* =========================================
+           3. THEME TOGGLE BUTTON (TOP RIGHT)
+           ========================================= */
+        .theme-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 20000; /* Above CRT Overlay */
+            background: var(--bg-card);
+            border: 2px solid var(--text-main);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-code);
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .theme-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================
+           4. TOAST NOTIFICATION (Replaces Alert)
+           ========================================= */
+        #toast-container {
+            position: fixed;
+            top: 5rem;
+            right: 2rem;
+            z-index: 20001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none; /* Let clicks pass through container */
+        }
+
+        .toast {
+            pointer-events: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            padding: 1rem 1.5rem;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(120%);
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: var(--accent-primary);
+        }
+
+        /* =========================================
+           5. RESET & LAYOUT
+           ========================================= */
+        .content-wrapper {
+            opacity: 0;
+            visibility: hidden;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 0 4rem; /* Extra left padding to clear sidebar */
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-tertiary); border-radius: 4px; }
+
+        /* =========================================
+           6. CRT / OLD TV EFFECT
+           ========================================= */
+        .crt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.06));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 9999; 
+            animation: flicker 0.15s infinite;
+        }
+        
+        .crt-overlay::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0) 40%, rgba(255,255,255,0.1) 100%);
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            50% { opacity: 0.92; }
+            100% { opacity: 0.98; }
+        }
+
+        /* =========================================
+           7. LOADER
+           ========================================= */
+        .loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .loader-text { font-family: var(--font-head); font-size: 2rem; letter-spacing: 5px; color: var(--text-main); margin-bottom: 20px; text-transform: uppercase; }
+        .loader-bar-bg { width: 200px; height: 2px; background: #222; }
+        .loader-bar-fill { width: 0%; height: 100%; background: var(--text-main); transition: width 0.2s; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* =========================================
+           8. SECTIONS
+           ========================================= */
+        section { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            position: relative; 
+            padding: 4rem 0; 
+            z-index: 10;
+            width: 100%;
+        }
+        
+        #about, #skills, #experience, #education, #projects, #publications, #tech-ecosystem { 
+            display: block; 
+            padding-top: 6rem; 
+            padding-bottom: 4rem; 
+            min-height: auto; 
+        }
+
+        h1, h2, h3 { font-family: var(--font-head); text-transform: uppercase; line-height: 1; }
+
+        .section-header {
+            text-align: center; margin-bottom: 4rem;
+            border-bottom: 1px solid var(--text-muted);
+            padding-bottom: 2rem; position: relative;
+            width: 100%;
+        }
+        .section-header h1 {
+            font-family: var(--font-code);
+            font-size: 2rem; color: var(--text-main);
+            text-shadow: 0 0 15px var(--accent-glow);
+            letter-spacing: 2px;
+        }
+        .section-header p {
+            font-family: var(--font-code); font-size: 0.9rem;
+            color: var(--text-muted); margin-top: 10px; letter-spacing: 1px;
+        }
+
+        /* =========================================
+           9. HERO SECTION
+           ========================================= */
+        #hero { align-items: flex-start; min-height: 100vh; padding-left: 4rem; }
+        .hero-label { font-family: var(--font-code); color: var(--accent-primary); letter-spacing: 2px; margin-bottom: 1rem; font-weight: 700; font-size: 0.9rem; }
+        .hero-name { font-size: clamp(3rem, 10vw, 8rem); font-weight: 700; line-height: 1; margin-bottom: 1rem; text-shadow: 4px 4px 0px rgba(255,255,255,0.05); }
+        .hero-name span { color: var(--text-muted); }
+        .hero-role { font-size: clamp(1.2rem, 4vw, 2.5rem); color: var(--text-muted); max-width: 80%; margin-bottom: 2rem; font-family: var(--font-body); }
+        
+        .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 1; }
+        .scroll-text { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-code); color: var(--text-main); }
+        .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--text-main), transparent); }
+
+        /* =========================================
+           10. ABOUT SECTION
+           ========================================= */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .section-label {
+            font-family: var(--font-code);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .about-title {
+            font-family: var(--font-head);
+            font-size: 3.5rem;
+            line-height: 1;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .about-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            border-left: 3px solid var(--accent-primary);
+            padding-left: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            padding: 1rem 1.5rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .about-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-frame {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 3/4;
+            background: var(--bg-card);
+            border: 2px solid var(--text-main);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 10px 10px 0px rgba(255,255,255,0.1);
+        }
+
+        .img-frame::before, .img-frame::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            transition: 0.3s;
+            z-index: 2;
+            border-style: solid;
+            border-width: 0;
+        }
+        .img-frame::before {
+            top: 0; left: 0;
+            border-top: 4px solid var(--text-muted);
+            border-left: 4px solid var(--text-muted);
+        }
+        .img-frame::after {
+            bottom: 0; right: 0;
+            border-bottom: 4px solid var(--text-muted);
+            border-right: 4px solid var(--text-muted);
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            /* filter: grayscale(20%) contrast(1.1); */
+        }
+
+        .img-frame:hover img {
+            transform: scale(1.02);
+            /* filter: grayscale(100%) contrast(1); */
+        }
+
+        .placeholder-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            gap: 1rem;
+        }
+        .placeholder-content i { font-size: 4rem; opacity: 0.3; }
+        .placeholder-content span { font-family: var(--font-code); font-size: 0.9rem; opacity: 0.5; }
+
+        /* =========================================
+           11. SKILLS SECTION
+           ========================================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-secondary);
+            padding: 1.5rem;
+            box-shadow: 0 0 10px rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px);
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+            border-color: var(--text-main);
+        }
+
+        .card-header h2 {
+            font-family: var(--font-code);
+            font-size: 1rem; color: var(--text-main);
+            border-bottom: 1px dashed var(--accent-tertiary);
+            padding-bottom: 10px; margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .card-body {
+            display: flex; flex-wrap: wrap; gap: 0.7rem;
+        }
+
+        .skill-tag {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 0.4rem 0.8rem;
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--text-main);
+            color: var(--bg-color); /* Invert text color for effect */
+            background: var(--text-main);
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        /* =========================================
+           12. INFINITE MARQUEE / SCROLLING SECTION (UPDATED WITH DEVICON)
+           ========================================= */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            /* Creates a subtle background to separate the rows */
+            background: rgba(255,255,255,0.02); 
+            border-top: 1px solid var(--accent-secondary);
+            border-bottom: 1px solid var(--accent-secondary);
+        }
+
+        .marquee-row {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            padding: 1.5rem 0; /* Vertical spacing */
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 3rem; /* Space between logos */
+            /* Will be animated */
+            width: max-content;
+        }
+
+        /* The Logos */
+        .marquee-img {
+            height: 100px; /* Fixed height for uniform strips */
+            width: auto;
+            object-fit: contain;
+            opacity: 0.4; /* More subtle by default */
+            filter: grayscale(100%) invert(1); /* Invert makes white logos black (for light theme) */
+            transition: all 0.3s;
+        }
+        
+        /* Specific theme adjustment for logos to ensure they are visible */
+        body:not(.theme-light) .marquee-img {
+            /* Dark Theme: If logo is black, invert it to white. If colored, just grayscale. */
+            filter: grayscale(100%) brightness(0) invert(1); 
+        }
+        
+        body:not(.theme-light) .marquee-row:hover .marquee-img {
+            filter: none; /* Full color on hover in dark mode */
+        }
+
+        body.theme-light .marquee-img {
+            /* Light Theme: Grayscale colored logos */
+            filter: grayscale(100%);
+        }
+
+        body.theme-light .marquee-row:hover .marquee-img {
+            filter: none; /* Full color on hover in light mode */
+        }
+
+        .marquee-row:hover .marquee-img {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Animation: Moving LEFT */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Animation: Moving RIGHT */
+        @keyframes scroll-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .row-1 .marquee-track {
+            animation: scroll-left 40s linear infinite;
+        }
+
+        .row-2 .marquee-track {
+            animation: scroll-right 45s linear infinite; /* Slightly slower for variety */
+        }
+
+        .row-3 .marquee-track {
+            animation: scroll-left 35s linear infinite;
+        }
+
+        /* =========================================
+           13. WORK EXPERIENCE SECTION
+           ========================================= */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-left: 2rem; 
+            width: 100%;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-tertiary);
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        .exp-item {
+            position: relative;
+            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem; 
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border: 2px solid var(--text-main);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-glow);
+            z-index: 2;
+        }
+
+        .exp-item:hover::before {
+            background: var(--text-main);
+            transform: scale(1.2);
+            transition: 0.3s;
+        }
+
+        .exp-date {
+            min-width: 100px;
+            text-align: right;
+            padding-top: 0.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .exp-date .year {
+            font-family: var(--font-code);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .exp-date .duration {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .exp-content {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-secondary);
+            padding: 1.5rem;
+            border-radius: 4px;
+            flex-grow: 1;
+            transition: 0.3s;
+            position: relative;
+            width: 100%;
+        }
+
+        .exp-content:hover {
+            border-color: var(--accent-tertiary);
+            background: var(--bg-color);
+            box-shadow: 0 0 15px rgba(255,255,255,0.05);
+        }
+
+        .exp-content::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
+            border-bottom: 2px solid var(--text-main);
+            border-right: 2px solid var(--text-main);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .exp-content:hover::after {
+            opacity: 1;
+        }
+
+        .exp-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .company-name {
+            font-family: var(--font-code);
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border: 1px solid var(--accent-secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .exp-content p {
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           14. EDUCATION SECTION
+           ========================================= */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-secondary);
+            padding: 2rem;
+            position: relative;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        .edu-card:hover {
+            box-shadow: 0 0 30px rgba(255,255,255,0.15);
+            background: var(--bg-color);
+            transform: translateY(-5px);
+        }
+
+        .edu-icon {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-degree {
+            font-family: var(--font-code);
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .edu-school {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .edu-year {
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid var(--accent-tertiary);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .edu-courses h4 {
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .edu-courses ul { list-style: none; }
+        .edu-courses li {
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            position: relative;
+            padding-left: 15px;
+        }
+        .edu-courses li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--text-main);
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+        }
+
+        /* =========================================
+           15. PROJECTS SECTION
+           ========================================= */
+        .projects-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--accent-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .project-card.white { border-top: 4px solid var(--text-main); }
+        .project-card.gray { border-top: 4px solid var(--text-muted); }
+        .project-card.black { border-top: 4px solid var(--accent-tertiary); }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            background: var(--bg-color);
+            border-color: var(--text-main);
+        }
+        
+        .project-card.white:hover { box-shadow: 0 10px 30px rgba(255,255,255,0.15); }
+
+        .project-icon { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .project-card.gray .project-icon { color: var(--text-muted); }
+        .project-card.black .project-icon { color: var(--accent-tertiary); }
+
+        .project-title {
+            font-family: var(--font-code);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            margin-top: auto;
+            border-top: 1px solid var(--accent-secondary);
+            padding-top: 1rem;
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .view-all-btn {
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            padding: 0.8rem 2rem;
+            font-family: var(--font-code);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-all-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: var(--text-main);
+            z-index: -1;
+            transition: 0.3s var(--ease-out);
+        }
+
+        .view-all-btn:hover {
+            color: var(--bg-color);
+            transform: scale(1.05);
+            background: var(--text-main);
+        }
+
+        .view-all-btn:hover::before {
+            width: 100%;
+        }
+
+        /* =========================================
+           16. PUBLICATIONS SECTION
+           ========================================= */
+        .pub-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-card {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-secondary);
+            padding: 3rem;
+            position: relative;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            border-left: 6px solid var(--text-main);
+            box-shadow: 0 0 30px rgba(255,255,255,0.05);
+        }
+
+        .pub-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+            background: var(--bg-color);
+        }
+
+        .pub-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pub-icon {
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+
+        .pub-tag {
+            font-family: var(--font-code);
+            /* color: var(--text-main); */
+            color: rgb(136, 136, 136);
+            font-size: 0.8rem;
+            background: var(--text-main);
+            border: 1px solid var(--text-main);
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .pub-title {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .pub-meta {
+            font-family: var(--font-code);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .pub-author {
+            color: var(--text-main);
+        }
+
+        .pub-abstract {
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            font-size: 1rem;
+            border-top: 1px solid var(--accent-secondary);
+            padding-top: 1.5rem;
+        }
+
+        .pub-btn {
+            align-self: flex-start;
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            padding: 0.8rem 2rem;
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pub-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(255,255,255,0.2);
+        }
+
+        /* =========================================
+           17. BACKGROUND & RINGS
+           ========================================= */
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -2; opacity: 0.4; }
+        .ring-container {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100vw; height: 100vh; pointer-events: none; z-index: -1;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .ring { position: absolute; border-radius: 50%; border: 1px solid #222; transform-origin: center; }
+        .ring-1 { width: 60vw; height: 60vw; border-color: rgba(255,255,255,0.1); border-left: 4px solid var(--text-main); }
+        .ring-2 { width: 50vw; height: 50vw; border-color: rgba(200,200,200,0.05); border-right: 4px solid var(--text-muted); }
+        .ring-3 { width: 40vw; height: 40vw; border: 2px dashed #333; }
+
+        /* =========================================
+           18. CONTACT
+           ========================================= */
+        #contact {
+            min-height: 80vh; 
+        }
+        .contact-content { text-align: center; margin-top: 2rem; width: 100%; }
+        .contact-title { font-size: 4rem; margin-bottom: 2rem; color: var(--text-main); }
+        .contact-btn {
+            display: inline-block; padding: 1rem 3rem; background: transparent; border: 2px solid var(--text-main);
+            color: var(--text-main); font-family: var(--font-head); font-size: 1.5rem; text-transform: uppercase;
+            letter-spacing: 2px; margin: 1rem; cursor: pointer; position: relative; overflow: hidden; z-index: 1; font-weight: 700;
+        }
+        .contact-btn::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%;
+            background: var(--text-main); z-index: -1; transition: 0.3s var(--ease-out);
+        }
+        .contact-btn:hover { color: var(--bg-color); transform: scale(1.05); background: var(--text-main); box-shadow: 0 0 40px var(--accent-glow); }
+        .contact-btn:hover::before { width: 100%; }
+        .social-links { margin-top: 4rem; display: flex; justify-content: center; gap: 3rem; }
+        .social-links a { font-size: 2rem; color: var(--text-muted); }
+        .social-links a:hover { color: var(--text-main); transform: scale(1.1); }
+
+        @media (max-width: 768px) {
+            .hero-name { font-size: 3.5rem; }
+            .ring { display: none; } 
+            .skills-grid, .edu-grid, .projects-grid { grid-template-columns: 1fr; }
+            
+            .about-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+            .about-title { font-size: 2.5rem; }
+            .img-frame { max-width: 100%; }
+
+            .timeline { padding-left: 0; }
+            .timeline::before { display: none; }
+            .exp-item {
+                flex-direction: column;
+                gap: 0.5rem;
+                margin-left: 1.5rem;
+                padding-left: 1.5rem;
+                border-left: 1px solid var(--accent-secondary);
+            }
+            .exp-item::before { left: -1.9rem; top: 0; }
+            .exp-date { text-align: left; flex-direction: row; gap: 1rem; }
+            
+            .pub-title { font-size: 1.5rem; }
+            .pub-card { padding: 1.5rem; }
+            
+            .marquee-img { height: 60px; }
+        }
+    </style>
 </head>
 <body>
-    <div id="particles-js"></div>
-    <div class="cursor-circle"></div>
 
-  <header class="navbar">
-    <nav>
-        <div class="logo">
-            <a href="index.html">
-              <div class="logo-effect">
-                <img src="images/logo.png" alt="Logo" class="logo-img" />
-              </div>
-            </a>
-          </div>
-          
-
-      <!-- Hamburger icon for mobile -->
-      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
-
-      <!-- Navigation Links -->
-      <ul class="nav-links" id="nav-links">
-        <li>
-    <a href="Soumyae Tyagi resume.pdf"  class="resume-btn">Resume</a>
-  </li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#work-experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#footer">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-
-  <!-- Hero Section -->
-  <section class="hero" id="about">
-    <br><br><br><br><br>
-
-    <div class="hero-content">
-
-      <h1 class="intro">
-        <i class="intro-icon">⚓️</i> 
-        <span class="intro-text">&nbsp;Hi, I'm <span class="highlight">Soumyae Tyagi</span></span>
-      </h1>
-      
-      
-      
-      <p class="tagline">The quality of the model is mostly based on the quality of the data, not the power of the algorithm.</p>
-      <!-- Image placeholder -->
-      <br><br>
-      <img src="images/me.jpeg" alt="A photo of me" class="profile-image" />
-    </div>
-  </section>
-
-
-
-<!-- Skills Section -->
-<br><br><br>
-<section class="skills" id="skills">
-  <h2 class="section-heading">Skills</h2>
-    
-    <div class="marquee marquee--8">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/elasticsearch/elasticsearch-plain.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/logstash/logstash-original.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kibana/kibana-original.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="images/skills/github.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bitbucket/bitbucket-original.svg" width="100" height="100" alt="">
-        <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" width="100" height="100" alt="">
-      </div>
-
-      <!-- Right-to-Left Marquee -->
-<div class="marquee marquee--8 marquee--reverse">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-plain-wordmark.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hadoop/hadoop-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="images/skills/tableau.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachespark/apachespark-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" width="100" height="100" alt="">
-  </div>
-
-
-  <div class="marquee marquee--8">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain-wordmark.svg" width="100" height="100" alt="">
-    <img class="marquee__item" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="100" height="100" alt="">
-  </div>
-
-  </section>
-
-  <section class="grid-section">
-    <div class="grid-container">
-  
-      <!-- Grid Block 1 -->
-      <div class="grid-item border-left-right">
-        <img src="images/grid img/techniques.svg" alt="Logo 7" class="logo" />
-        <div class="main-heading">Techniques</div>
-        <p class="description">Generative AI, RAG, Fine-Tuning LLM, Agents and Tools, NLP, Statistical Modeling, Data Modeling, Predictive Modeling</p>
-      </div>
-  
-      <!-- Grid Block 2 -->
-      <div class="grid-item no-border">
-        <img src="images/grid img/brackets-svgrepo-com.svg" alt="Logo 2" class="logo" />
-        <div class="main-heading">Languages</div>
-        <p class="description">Python, Go, SQL, C, MATLAB</p>
-      </div>
-  
-      <!-- Grid Block 3 -->
-      <div class="grid-item border-left-right">
-        <img src="images/grid img/hammer-and-wrench-svgrepo-com.svg" alt="Logo 3" class="logo" />
-        <div class="main-heading">Frameworks</div>
-        <p class="description">
-          Langgraph, Langchain, Hugging Face, Transformers, NLKT, TensorFlow, PyTorch, Flask, Keras, Pandas, Django
-        </p>
-      </div>
-  
-      <!-- Grid Block 4 -->
-      <div class="grid-item no-border">
-        <img src="images/grid img/cicd.svg" alt="Logo 6" class="logo" />
-        <div class="main-heading">CI, CD, CT, CM</div>
-        <p class="description">MLFlow, WandB Weave, Dagshub, Airflow, Github Actions, FastAPI,  Langserve, Docker, Kubernetes,  Langsmith, LangFuse</p>
-
-      </div>
-  
-      <!-- Grid Block 5 -->
-      <div class="grid-item border-left-right">
-        <img src="images/grid img/vectordb.svg" alt="Logo 4" class="logo" />
-        <div class="main-heading">Vector Databases</div>
-        <p class="description">FaissDB, ChromaDB, DataStax AstraDB, MySQL, PostgresDB, MongoDB, Google Firebase, Apache Spark, Redis, Hadoop</p>
-      </div>
-  
-      <!-- Grid Block 6 -->
-      <div class="grid-item no-border">
-        <img src="images/grid img/cloud.svg" alt="Logo 5" class="logo" />
-        <div class="main-heading">Cloud Operations</div>
-        <p class="description">Google Cloud Platform (Cloud Run, SQL, VertexAI, Artifact Registry, Big Query), Amazon Web Services (Lambda, Bedrock,Sagemaker, ECR, S3) Microsoft Azure (Databricks, AzureML)</p>
-      </div>
-  
-     
-  
-    </div>
-  </section>
-  
-  
-  
-  
-  
-  
-  
-
-
-
-
-
-  <h2 class="section-heading">Highlights</h2>
-  <section class="card-section">
-    <div class="card-container">
-      <div class="card col1">
-        <span class="card-sub">5 +</span>
-        <h3 class="card-title">Years of ML, DL, NLP</h3>
-      </div>
-      <div class="card col2">
-        <span class="card-sub">2 +</span>
-        <h3 class="card-title">Years of Industry Experience</h3>
-      </div>
-      <div class="card col3">
-        <span class="card-sub">10 +</span>
-        <h3 class="card-title">End-to-End Deployments</h3>
-      </div>
-
-
-
-      
-    </div>
-  </section>
-
-
-  <section class="card-section">
-    <div class="card-container">
-  <div class="card col2">
-    <span class="card-sub">2 +</span>
-    <h3 class="card-title">Years of LLMs, Agents, RAGs</h3>
-  </div>
-  <div class="card col3">
-    <span class="card-sub">6 +</span>
-    <h3 class="card-title">Years of Python, SQL, AWS, GCP</h3>
-  </div>
-  <div class="card col1">
-    <span class="card-sub">15 +</span>
-    <h3 class="card-title">Projects Completed</h3>
-  </div>
-
-</div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Work Experience Section -->
-<section class="work-experience-section" id="work-experience">
-  <h2 class="section-heading">Work Experience</h2>
-  
-  <div class="work-experience-container">
-    <!-- Vertical Timeline Line -->
-    <div class="timeline-line"></div>
-    
-    <!-- Work Item 1: Crewasis MLOps Engineer -->
-    <div class="work-item">
-      <div class="work-content">
-        
-        
-        <div class="work-header">
-          <h3 class="company-name">Crewasis</h3>
-          <h4 class="role-title">MLOps Engineer (co-lead)</h4>
-          
-          <div class="work-meta">
-            <span class="duration">January 2025 – June 2025</span>
-            <span class="location">New York</span>
-          </div>
+    <!-- LOADING SCREEN -->
+    <div class="loader">
+        <div class="loader-text">!pip install Soumyae</div>
+        <div class="loader-bar-bg">
+            <div class="loader-bar-fill"></div>
         </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- RANDOM LETTER SIDEBAR (DATA STREAM) -->
+    <div id="random-letter-sidebar"></div>
+
+    <!-- THEME TOGGLE BUTTON (TOP RIGHT) -->
+    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
+        <i class="fas fa-sun"></i> <!-- Start with Sun (Switch to Light) since Default is Dark -->
+        <span>B/W</span>
+    </button>
+
+    <!-- THE CRT SCANLINES OVERLAY -->
+    <div class="crt-overlay"></div>
+
+    <!-- BACKGROUND 3D SCENE -->
+    <div id="canvas-container"></div>
+
+    <!-- PARALLAX RINGS -->
+    <div class="ring-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content-wrapper">
         
-        <ul class="work-achievements">
-          <li>Automated CI/CD/CM workflows with GitHub Actions and Terraform to seamlessly deploy Docker images on AWS EKS to cut deployment time by <strong>70%</strong> and enabled bi-weekly releases across multiple projects.</li>
-          <li>Accelerated data access in a high-traffic application by fine-tuning PostgreSQL storage and indexing strategies, achieving <strong>60%</strong> faster query performance across <strong>10K+</strong> daily operations; further boosted API responsiveness by <strong>35%</strong> using Redis-based caching.</li>
-          <li>Built pipeline to extract trends from web-scraped images and videos, set up batch processing to cut compute time by <strong>87%</strong>.</li>
-        </ul>
-      </div>
+        <!-- HERO -->
+        <section id="hero">
+            <p class="hero-label reveal-text">Portfolio v2.0</p>
+            <h1 class="hero-name reveal-text">Soumyae<br><span>Tyagi</span></h1>
+            <p class="hero-role reveal-text">Data Engineer | Data Scientist | Machine Learning Specialist</p>
+            <div class="scroll-indicator">
+                <span class="scroll-text">Scroll to Explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="about-wrapper">
+                <!-- Left Side: Text -->
+                <div class="about-content">
+                    <span class="section-label">01 // IDENTITY</span>
+                    <h2 class="about-title">Behind Code</h2>
+                    <div class="about-desc">
+                        <p>I am a passionate Data Engineer and Machine Learning Specialist dedicated to building intelligent systems that solve real-world problems. With a strong foundation in machine learning and Data engineering, I bridge gap between theoretical research and scalable production applications.</p>
+                        <br>
+                        <p>My work focuses on optimizing neural networks, analyzing complex datasets, and deploying robust cloud solutions. I am constantly exploring frontiers of MLOps and LLM's.</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Professional Photo -->
+                <div class="about-visual">
+                    <div class="img-frame">
+                        <!-- 
+                            INSTRUCTION: 
+                            Replace 'placeholder-content' div below with your actual image tag:
+                            <img src="path/to/your-photo.jpg" alt="Soumyae Tyagi"> 
+                        -->
+                        <!-- <div class="placeholder-content">
+                            <i class="fas fa-user-astronaut"></i>
+                            <span>ADD PHOTO HERE</span>
+                            
+                        </div> -->
+                        <img src="me.png" alt="Soumyae Tyagi"> 
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <header class="section-header">
+                <h1>SYSTEM STATUS: SKILLS</h1>
+                <p>// TECHNICAL STACK LOADING...</p>
+            </header>
+
+            <div class="skills-grid">
+                <!-- Category 1: Languages -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[LANGUAGES]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">Python</button>
+                        <button class="skill-tag">Go</button>
+                        <button class="skill-tag">Rust</button>
+                        <button class="skill-tag">Matlab</button>
+                        <button class="skill-tag">R</button>
+                        <button class="skill-tag">PostgreSQL</button>
+                        <button class="skill-tag">SQL/NoSQL</button>
+                        <button class="skill-tag">HTML</button>
+                        <button class="skill-tag">CSS</button>
+                    </div>
+                </article>
+
+                <!-- Category 2: Technologies -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[TECHNOLOGIES]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">ELK Stack</button>
+                        <button class="skill-tag">TensorFlow</button>
+                        <button class="skill-tag">PyTorch</button>
+                        <button class="skill-tag">Docker</button>
+                        <button class="skill-tag">Kubernetes</button>
+                        <button class="skill-tag">Git</button>
+                        <button class="skill-tag">Linux</button>
+                    </div>
+                </article>
+
+                <!-- Category 3: Cloud / DevOps -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[CLOUD/DEVOPS]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">AWS</button>
+                        <button class="skill-tag">GCP</button>
+                        <button class="skill-tag">Azure</button>
+                        <button class="skill-tag">Terraform</button>
+                        <button class="skill-tag">Ansible</button>
+                        <button class="skill-tag">CI/CD</button>
+                    </div>
+                </article>
+
+                <!-- Category 4: Data Solutions -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[DATA SOLUTIONS]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">Databricks</button>
+                        <button class="skill-tag">SnowFlake</button>
+                        <button class="skill-tag">Hadoop</button>
+                        <button class="skill-tag">Spark</button>
+                        <button class="skill-tag">Kafka</button>
+                        <button class="skill-tag">Airflow</button>
+                    </div>
+                </article>
+
+                <!-- Category 5: Visualization -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[VISUALIZATION]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">Tableau</button>
+                        <button class="skill-tag">Power BI</button>
+                        <button class="skill-tag">D3.js</button>
+                        <button class="skill-tag">Matplotlib</button>
+                        <button class="skill-tag">Seaborn</button>
+                        <button class="skill-tag">Grafana</button>
+                    </div>
+                </article>
+
+                <!-- Category 6: Certifications -->
+                <article class="skill-card">
+                    <div class="card-header">
+                        <h2>[CERTIFICATIONS]</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="skill-tag">AWS Cloud Practitioner</button>
+                        <button class="skill-tag">Microsoft Certified Azure Fundamentals</button>
+                        <!-- <button class="skill-tag">AWS Solutions Architect</button>
+                        <button class="skill-tag">Google Data Engineer</button>
+                        <button class="skill-tag">Kubernetes Admin (CKA)</button> -->
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SCROLLING MARQUEE SECTION (UPDATED WITH DEVICON LOGOS) -->
+        <section id="tech-ecosystem">
+            <header class="section-header">
+                <h1>TECH ECOSYSTEM</h1>
+                <p>// INITIATE DATA STREAM</p>
+            </header>
+            
+            <div class="marquee-container">
+                <!-- ROW 1: Left -> Right (Animation moves content Left) -->
+                <div class="marquee-row row-1">
+                    <div class="marquee-track">
+                        <!-- Set of Icons Repeated 4x -->
+                        <!-- Python, TensorFlow, PyTorch, Keras, Pandas, Numpy, Scikit, Jupyter -->
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="marquee-img" alt="Python">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="marquee-img" alt="TensorFlow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="marquee-img" alt="PyTorch">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg" class="marquee-img" alt="Keras">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="marquee-img" alt="Pandas">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="marquee-img" alt="Numpy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="marquee-img" alt="Scikit-Learn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" class="marquee-img" alt="Jupyter">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="marquee-img" alt="Python">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="marquee-img" alt="TensorFlow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="marquee-img" alt="PyTorch">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg" class="marquee-img" alt="Keras">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="marquee-img" alt="Pandas">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="marquee-img" alt="Numpy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="marquee-img" alt="Scikit-Learn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" class="marquee-img" alt="Jupyter">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="marquee-img" alt="Python">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="marquee-img" alt="TensorFlow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="marquee-img" alt="PyTorch">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg" class="marquee-img" alt="Keras">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="marquee-img" alt="Pandas">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="marquee-img" alt="Numpy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="marquee-img" alt="Scikit-Learn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" class="marquee-img" alt="Jupyter">
+                        
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="marquee-img" alt="Python">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="marquee-img" alt="TensorFlow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="marquee-img" alt="PyTorch">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg" class="marquee-img" alt="Keras">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" class="marquee-img" alt="Pandas">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="marquee-img" alt="Numpy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" class="marquee-img" alt="Scikit-Learn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" class="marquee-img" alt="Jupyter">
+                    </div>
+                </div>
+
+                <!-- ROW 2: Right -> Left (Animation moves content Right) -->
+                <div class="marquee-row row-2">
+                    <div class="marquee-track">
+                        <!-- Docker, Kubernetes, AWS, Azure, GCP, Terraform, Ansible, Git -->
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="marquee-img" alt="Docker">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" class="marquee-img" alt="Kubernetes">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" class="marquee-img" alt="AWS">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" class="marquee-img" alt="Azure">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" class="marquee-img" alt="GCP">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" class="marquee-img" alt="Terraform">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" class="marquee-img" alt="Ansible">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="marquee-img" alt="Git">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="marquee-img" alt="Docker">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" class="marquee-img" alt="Kubernetes">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" class="marquee-img" alt="AWS">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" class="marquee-img" alt="Azure">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" class="marquee-img" alt="GCP">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" class="marquee-img" alt="Terraform">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" class="marquee-img" alt="Ansible">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="marquee-img" alt="Git">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="marquee-img" alt="Docker">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" class="marquee-img" alt="Kubernetes">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" class="marquee-img" alt="AWS">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" class="marquee-img" alt="Azure">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" class="marquee-img" alt="GCP">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" class="marquee-img" alt="Terraform">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" class="marquee-img" alt="Ansible">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="marquee-img" alt="Git">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="marquee-img" alt="Docker">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" class="marquee-img" alt="Kubernetes">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" class="marquee-img" alt="AWS">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" class="marquee-img" alt="Azure">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" class="marquee-img" alt="GCP">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" class="marquee-img" alt="Terraform">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" class="marquee-img" alt="Ansible">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="marquee-img" alt="Git">
+                    </div>
+                </div>
+
+                <!-- ROW 3: Left -> Right (Animation moves content Left) -->
+                <div class="marquee-row row-3">
+                    <div class="marquee-track">
+                        <!-- Postgres, Mongo, Redis, Spark, Hadoop, Airflow, Kafka, Grafana -->
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="marquee-img" alt="Postgres">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="marquee-img" alt="MongoDB">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" class="marquee-img" alt="Redis">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" class="marquee-img" alt="Apache">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" class="marquee-img" alt="Hadoop">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apacheairflow/apacheairflow-original.svg" class="marquee-img" alt="Airflow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" class="marquee-img" alt="Kafka">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" class="marquee-img" alt="Grafana">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="marquee-img" alt="Postgres">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="marquee-img" alt="MongoDB">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" class="marquee-img" alt="Redis">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" class="marquee-img" alt="Apache">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" class="marquee-img" alt="Hadoop">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apacheairflow/apacheairflow-original.svg" class="marquee-img" alt="Airflow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" class="marquee-img" alt="Kafka">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" class="marquee-img" alt="Grafana">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="marquee-img" alt="Postgres">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="marquee-img" alt="MongoDB">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" class="marquee-img" alt="Redis">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" class="marquee-img" alt="Apache">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" class="marquee-img" alt="Hadoop">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apacheairflow/apacheairflow-original.svg" class="marquee-img" alt="Airflow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" class="marquee-img" alt="Kafka">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" class="marquee-img" alt="Grafana">
+
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="marquee-img" alt="Postgres">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="marquee-img" alt="MongoDB">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" class="marquee-img" alt="Redis">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" class="marquee-img" alt="Apache">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hadoop/hadoop-original.svg" class="marquee-img" alt="Hadoop">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apacheairflow/apacheairflow-original.svg" class="marquee-img" alt="Airflow">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" class="marquee-img" alt="Kafka">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" class="marquee-img" alt="Grafana">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE SECTION -->
+        <section id="experience">
+            <header class="section-header">
+                <h1>WORK LOG</h1>
+                <p>// CAREER TIMELINE INITIATED</p>
+            </header>
+
+            <div class="timeline">
+                <!-- Job 1 -->
+                <div class="exp-item">
+                    <div class="exp-date">
+                        <span class="year">2025</span>
+                        <span class="duration">July-December</span>
+                    </div>
+                    <div class="exp-content">
+                        <h3>Information Presentation & Visualization TA</h3>
+                        <div class="company-name">Khoury College of Computer Sciences</div>
+                        <p>Evaluated final projects, corrected assignments and conducted exams, addressed student doubts in both online and in-person one-on-one sessions, taught classes with 520+ students and enhanced student learning experience by assisting with class projects.</p>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="exp-item">
+                    <div class="exp-date">
+                        <span class="year">2025</span>
+                        <span class="duration">January-June</span>
+                    </div>
+                    <div class="exp-content">
+                        <h3>Data Scientist</h3>
+                        <div class="company-name">CREWASIS</div>
+                        <p>I lead end-to-end development of scalable ML systems, real-time data pipelines, and production analytics, delivering actionable, model-driven insights for client-facing products. I architected and deployed agentic RAG-based chatbots with Kafka streaming, built multimodal pipelines to extract trends from web-scraped images and videos, and optimized AWS cloud infrastructure with automated CI/CD/CM pipelines to enhance reliability, scalability, and cost efficiency. Additionally, I delivered low-latency ML and data pipelines for real-time risk metrics, featuring dynamic dashboards and automated monitoring for data and concept drift.</p>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="exp-item">
+                    <div class="exp-date">
+                        <span class="year">2024</span>
+                        <span class="duration">January-December</span>
+                    </div>
+                    <div class="exp-content">
+                        <h3>Information Presentation & Visualization TA</h3>
+                        <div class="company-name">Khoury College of Computer Sciences</div>
+                        <p>Evaluated final projects, corrected assignments and conducted exams, addressed student doubts in both online and in-person one-on-one sessions, taught classes with 800+ students and enhanced student learning experience by assisting with class projects.</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section id="education">
+            <header class="section-header">
+                <h1>DATA BANK</h1>
+                <p>// ACADEMIC ARCHIVES</p>
+            </header>
+
+            <div class="edu-grid">
+                <!-- Card 1 -->
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div>
+                        <div class="edu-year">2023 - 2025</div>
+                        <h3 class="edu-degree">MS in Data Science</h3>
+                        <div class="edu-school">Northeastern University</div>
+                    </div>
+                    <div class="edu-courses">
+                        <h4>Core Modules:</h4>
+                        <ul>
+                            <li>Machine Learning</li>
+                            <li>MLOps</li>
+                            <li>LLM's</li>
+                            <li>Algorithms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-university"></i></div>
+                    <div>
+                        <div class="edu-year">2019 - 2023</div>
+                        <h3 class="edu-degree">B.Tech. in Computer Science</h3>
+                        <div class="edu-school">Vellore Institute of Technology</div>
+                    </div>
+                    <div class="edu-courses">
+                        <h4>Core Modules:</h4>
+                        <ul>
+                            <li>NLP</li>
+                            <li>Statistics</li>
+                            <li>Computer vision</li>
+                            <li>Distributed Systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <header class="section-header">
+                <h1>INNOVATION LAB</h1>
+                <p>// FEATURED PROTOTYPES</p>
+            </header>
+
+            <div class="projects-container">
+                <div class="projects-grid">
+                    <!-- Project 1: IoT -->
+                    <article class="project-card white">
+    <div class="project-icon"><i class="fas fa-robot"></i></div>
+    <div class="project-content">
+        <h3 class="project-title">Verta (e-Commerce RAG Chatbot)</h3>
+        <p align="justify" class="project-desc">Optimized a retrieval-augmented generative chatbot for e-commerce queries using GCP, LangGraph, FAISS, PostgreSQL, Groq, and FastAPI. Reduced response time from 5.56s to 3.25s with 96% answer accuracy and improved high-volume query handling via caching and parallelization.</p>
+        <div class="project-tech">Stack: GCP, LangGraph, FAISS, PostgreSQL, Groq, FastAPI</div>
     </div>
-    
-    <!-- Work Item 2: Crewasis Data Scientist -->
-    <div class="work-item">
-      <div class="work-content">
+</article>
+
+
+                    <!-- Project 2: Drones -->
+                    <article class="project-card white">
+    <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+    <div class="project-content">
+        <h3 class="project-title">Risk Assessment - Loan/Credit Fraud Detection</h3>
+        <p align="justify" class="project-desc">Developed an unsupervised ML pipeline with contrastive learning, k-means, and Isolation Forest for fraud detection. Deployed a fault-tolerant AWS pipeline using SageMaker, EKS, Step Functions, and Kafka, achieving 93% detection accuracy, zero downtime, and 99.9% availability.</p>
+        <div class="project-tech">Stack: AWS SageMaker, EKS, Step Functions, Kafka</div>
+    </div>
+</article>
+
+
+                    <!-- Project 3: Medical -->
+                    <article class="project-card white">
+    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+    <div class="project-content">
+        <h3 class="project-title">StockLensAI</h3>
+        <p align="justify" class="project-desc">End-to-end AI-driven financial analytics platform leveraging statistical finance models, time-series forecasting, and LLM-based RAG insights. Built cloud-deployed MLOps pipelines for real-time market intelligence, enabling near real-time updates and contextual investment insights.</p>
+        <div class="project-tech">Stack: Python, LLMs, RAG, Time-Series Forecasting, Cloud MLOps</div>
+    </div>
+</article>
+
+                </div>
+
+                <button class="view-all-btn" onclick="window.location.href='project.html'">
+    View All Projects
+</button>
+
+            </div>
+        </section>
+
+        <!-- PUBLICATIONS SECTION -->
+        <section id="publications">
+            <header class="section-header">
+                <h1>PUBLICATIONS</h1>
+                <p>// RESEARCH & DISCOVERIES</p>
+            </header>
+
+            <div class="pub-wrapper">
+                <div class="pub-card">
+                    <div class="pub-header">
+                        <div class="pub-icon"><i class="fas fa-book"></i></div>
+                        <div class="pub-tag">Research Paper</div>
+                    </div>
+                    
+                    <h3 class="pub-title">A hybrid deep learning framework with CNN and Bi-directional LSTM for store item demand forecasting</h3>
+                    
+                    <div class="pub-meta">
+                        <span class="pub-author">Soumyae Tyagi et al.</span>
+                        <span>Computers and Electrical Engineering | 2022 | 120+ citations</span>
+                    </div>
+
+                    <div class="pub-abstract">
+                        <p align="justify">This work introduces a hybrid deep learning model that combines CNN and Bi‑directional LSTM with the Lazy Adam optimizer for precise store item demand forecasting. The CNN layers extract key features while the BiLSTM captures temporal dependencies in sales data, enabling the model to outperform classical ML approaches such as RF, SVR, and XGBoost, as well as other deep learning variants, in MAE, MAPE, and R² metrics. The framework integrates a hybrid architecture to capture both spatial and temporal patterns, leverages Lazy Adam for improved convergence and stability, and effectively handles multivariate inputs—including cross-item/store relationships, item characteristics, dates, promotions, and holidays—delivering actionable insights for inventory planning and data-driven retail decision-making.</p>
+                    </div>
+
+                    <button class="pub-btn" onclick="window.open('https://www.sciencedirect.com/science/article/abs/pii/S0045790622005754', '_blank')">
+    View Publication <i class="fas fa-external-link-alt"></i>
+</button>
+
+                </div>
+            </div>
+        </section>
+        <br><br><br><br><br>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="contact-content">
+                <p class="hero-label">Get in Touch</p>
+                <h2 class="contact-title">Let's Build Intelligence</h2>
+                
+                <a href="mailto:soumyae663@gmail.com" class="contact-btn">Send Email</a>
+                <a href="Soumyae_Tyagi_Resume.pdf" class="contact-btn" download>Download Resume</a>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/soumyae-tyagi/"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/SoumyaeCodes"><i class="fab fa-github"></i></a>
+                    <a href="https://scholar.google.com/citations?user=TYOrmmkAAAAJ&hl=en&oi=ao"><i class="fas fa-graduation-cap"></i></a>
+
+                    <!-- <a href="#"><i class="fas fa-envelope"></i></a> -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // =========================================
+        // UTILS: CUSTOM TOAST NOTIFICATION
+        // =========================================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas fa-info-circle"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.addEventListener('transitionend', () => {
+                    toast.remove();
+                });
+            }, 3000);
+        }
+
+        // =========================================
+        // RANDOM LETTER SIDEBAR LOGIC
+        // =========================================
+        const sidebar = document.getElementById('random-letter-sidebar');
+        const chars = '0123456789ABCDEF{}[]<>?/+_%&*';
         
-        
-        <div class="work-header">
-          <h3 class="company-name">Crewasis</h3>
-          <h4 class="role-title">Data Scientist - II</h4>
-          
-          <div class="work-meta">
-            <span class="duration">January 2024 – December 2024</span>
-            <span class="location">Boston</span>
-          </div>
-        </div>
-        
-        <ul class="work-achievements">
-          <li>Designed scalable agentic RAG-based chatbot using LangGraph, Pinecone, AWS Bedrock, ECS and RAGAS (evaluation), integrated data sources to optimize retrieval, reducing response time by <strong>72%</strong> and query latency to under <strong>3s</strong>.</li>
-          <li>Implemented Kafka to enable real-time streaming between microservices, achieving low-latency sync across <strong>100K+</strong> data points/sec.</li>
-          <li>Presented model-driven insights to key clients including Waterpik, Haleon, Kellanova, and Nike, enabling data-informed decisions that drove a <strong>75%</strong> permanent client retention rate and contributed to <strong>$180,000+</strong> in revenue.</li>
-        </ul>
-      </div>
-    </div>
-    
-    <!-- Work Item 3: Teaching Assistant -->
-    <div class="work-item">
-      <div class="work-content">
-        
-        
-        <div class="work-header">
-          <h3 class="company-name">Khoury College of Computer Sciences</h3>
-          <h4 class="role-title">Teaching Assistant for Information Presentation & Data Visualization</h4>
-          
-          <div class="work-meta">
-            <span class="duration">January 2024 – December 2024</span>
-            <span class="location">Boston</span>
-          </div>
-        </div>
-        
-        <ul class="work-achievements">
-          <li>Led instruction on visual perception, chart design, and storytelling principles and organized Industry Expo to showcase student work.</li>
-          <li>Guided <strong>240+</strong> students through hands-on Tableau and Python-based data visualization labs, evaluated projects and led study sessions.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="education-section" id="education">
-  <h2 class="section-heading">Education</h2>
-  
-  <div class="education-container">
-    <!-- Northeastern University -->
-    <div class="education-item" data-aos="fade-up">
-      <div class="education-header">
-        <div class="education-main">
-          <h3 class="university-name">Northeastern University</h3>
-          <span class="location">Boston, MA</span>
-        </div>
-        <span class="duration">September 2023 – Present</span>
-      </div>
-      
-      <div class="education-details">
-        <p class="degree">Master of Science in Data Science</p>
-        <p class="college">Khoury College of Computer Sciences</p>
-        <p class="gpa">CGPA: <span class="gpa-value">3.9/4</span></p>
-        <p class="coursework">
-          <strong>Relevant coursework:</strong> ML Ops, Large language models, Supervised & Unsupervised ML, Algorithms
-        </p>
-      </div>
-    </div>
-
-    <!-- VIT University -->
-    <div class="education-item" data-aos="fade-up" data-aos-delay="200">
-      <div class="education-header">
-        <div class="education-main">
-          <h3 class="university-name">Vellore Institute of Technology</h3>
-          <span class="location">Chennai, Tamil Nadu</span>
-        </div>
-        <span class="duration">July 2019 – August 2023</span>
-      </div>
-      
-      <div class="education-details">
-        <p class="degree">Computer Science and Engineering with Specialization in Artificial Intelligence and Machine Learning</p>
-        <p class="gpa">CGPA: <span class="gpa-value">8.94/10</span></p>
-        <p class="coursework">
-          <strong>Relevant coursework:</strong> ML Ops, Large language models, Supervised & Unsupervised ML, Algorithms
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-<!-- Publications Section -->
-<section class="publications-section" id="projects">
-  <h2 class="section-heading">Projects</h2>
-  
-  <div class="publications-container">
-    <!-- Publication Item -->
-    <div class="publication-item" data-aos="fade-up">
-      <div class="publication-header">
-        <h3 class="publication-title">Verta (e-Commerce RAG based Chatbot) </h3>
-        <!-- <div class="journal-info">Elsevier's Computers and Electrical Engineering Journal</div> -->
-      </div>
-      
-      <div class="publication-details">
-        <ul>
-          <li>Optimized agent coordination, state transitions, and embedding retrieval, reducing response time from 5.56s to 3.25s and achieving 96% answer accuracy and 3× faster handling of high-volume queries through caching and parallelization.</li>
-          <!-- <li>Published in Computers and Electrical Engineering (2022); paper has garnered over 90 citations to date.</li> -->
-          <li>Integrated MLflow for prompt experimentation and Langfuse for real-time tracing; evaluated system with WandB Weave, attaining 0.95 Context Recall, enabling data-driven improvements via human feedback loops.</li>
-        </ul>
-        <div class="citation-count">
-          Stack: GCP, LangGraph, FAISS, PostgreSQL, Groq, FastAPI
-        </div>
-      </div>
-    </div>
-
-
-        <div class="publication-item" data-aos="fade-up">
-      <div class="publication-header">
-        <h3 class="publication-title">Risk Assessment Using Feature Extraction (Loan/Credit Fraud Detection)</h3>
-        <!-- <div class="journal-info">Elsevier's Computers and Electrical Engineering Journal</div> -->
-      </div>
-      
-      <div class="publication-details">
-        <ul>
-          <li>Built an unsupervised ML pipeline using contrastive learning, k-means, and Isolation Forest with voting, achieving 93% accuracy.</li>
-          <!-- <li>Published in Computers and Electrical Engineering (2022); paper has garnered over 90 citations to date.</li> -->
-          <li>Deployed a fault-tolerant risk assessment pipeline on AWS using SageMaker, EKS, Airflow and Kafka, achieving zero downtime deployments and 99.9% pipeline availability while ensuring secure operations with Prometheus monitoring.</li>
-        </ul>
-        <div class="citation-count">
-          Stack: AWS (SageMaker, EKS, Airflow, Kafka), Prometheus
-        </div>
-      </div>
-    </div>
-
-
-
-
-
-        <div class="publication-item" data-aos="fade-up">
-      <div class="publication-header">
-        <h3 class="publication-title">Detection Of Pancreatic Ductal Adenocarcinoma Using Deep Learning</h3>
-        <!-- <div class="journal-info">Elsevier's Computers and Electrical Engineering Journal</div> -->
-      </div>
-      
-      <div class="publication-details">
-        <ul>
-          <li>Led development of deep-learning pipeline for Pancreatic Ductal Adenocarcinoma detection from whole-slide images implementing tiling, rescaling, and tissue-filtering steps to isolate cancerous regions with over 95% recall on validation data.</li>
-          <li>Optimized a transfer-learning based DNN through hyperparameter tuning, boosting PDA detection accuracy to 96%.</li>
-        </ul>
-        <div class="citation-count">
-          Stack: GCP, LangGraph, FAISS, PostgreSQL, Groq, FastAPI
-        </div>
-      </div>
-    </div>
-
-
-
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- Publications Section -->
-<section class="publications-section" id="publications">
-  <h2 class="section-heading">Publications</h2>
-  
-  <div class="publications-container">
-    <!-- Publication Item -->
-    <div class="publication-item" data-aos="fade-up">
-      <div class="publication-header">
-        <h3 class="publication-title">A Hybrid Deep Learning Framework with CNN and Bi-Directional LSTM for Store Item Demand Forecasting</h3>
-        <div class="journal-info">Elsevier's Computers and Electrical Engineering Journal</div>
-      </div>
-      
-      <div class="publication-details">
-        <ul>
-          <li>Spearheaded the design of a hybrid CNN–BiLSTM forecasting framework to tackle high variability in retail store item demand; optimized with the Lazy Adam optimizer to improve learning stability; achieved a 12% reduction in MAPE compared to state‑of‑the‑art baselines.</li>
-          <!-- <li>Published in Computers and Electrical Engineering (2022); paper has garnered over 90 citations to date.</li> -->
-          <li>Engineered and hyperparameter‑tuned a Bi‑Directional LSTM model—validated through detailed ablation studies—to achieve an R² score of 0.847 while optimizing both space and time complexity.</li>
-        </ul>
-        <div class="citation-count">
-          Citations: <span class="citation-number">100</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <footer class="footer" id="footer">
-    <div class="footer-center">
-      <div class="footer-banner">
-        <div class="static-text">Let’s work together</div>
-      </div>
-  
-      <div class="footer-left">
-        <p>
-          I’m currently available for new work. If you're building something exciting, I’d love to help!
-        </p>
-      </div>
-    </div>
-  
-    <div class="footer-inner">
-      <div class="footer-right">
-        <ul>
-          <li><img src="images/icons/github.svg" alt=""><a href="https://github.com/SoumyaeCodes">GitHub</a></li>
-          <li><img src="images/icons/linkedin.svg" alt=""><a href="https://www.linkedin.com/in/soumyae-tyagi-81191621a/">LinkedIn</a></li>
-          <li><img src="images/icons/gscholor.svg" alt=""><a href="https://scholar.google.com/citations?user=TYOrmmkAAAAJ&hl=en&oi=ao">Google Scholar</a></li>
-          <li><img src="images/icons/phone.svg" alt=""><a href="tel:+16179097208">+1 (617)-909-708</a></li>
-          <li><img src="images/icons/email.svg" alt=""><a href="mailto:soumyae663@gmail.com">soumyae663@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-  
-    <a href="#" class="back-to-top" title="Back to top">
-      <img src="images/scroll-up.svg" alt="Back to top">
-    </a>
-  </footer>
-  
-  
-  
-  
-  
-
-  
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  
-  
-  
-
-
-
-<script src="js/education.js"></script>
-<script src="js/publications.js"></script>
-<script src="js/work-experience.js"></script>
-  <script src="js/particles.min.js"></script>
-  <script src="http://threejs.org/examples/js/libs/stats.min.js"></script>
-  <script src="js/script.js"></script>
+        function updateSidebar() {
+            let text = '';
+            for(let i=0; i<40; i++) {
+                text += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            sidebar.textContent = text;
+        }
+
+        // Update every 100ms to create a "decoding" effect
+        setInterval(updateSidebar, 100);
+
+        // =========================================
+        // THEME TOGGLE LOGIC
+        // =========================================
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeBtn.querySelector('i');
+        const body = document.body;
+
+        themeBtn.addEventListener('click', () => {
+            // Toggle Class
+            body.classList.toggle('theme-light');
+
+            // Update Icon & Label logic
+            if (body.classList.contains('theme-light')) {
+                // Switched to LIGHT MODE.
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                
+                // Particles must be BLACK to be seen on White BG.
+                material.color.setHex(0x000000); 
+            } else {
+                // Switched to DARK MODE (Default).
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                
+                // Particles must be WHITE to be seen on Black BG.
+                material.color.setHex(0xffffff); 
+            }
+        });
+
+        // 1. FIX: Immediately set to animation start states
+        gsap.set(".about-content", { x: -50, opacity: 0 });
+        gsap.set(".about-visual", { x: 50, opacity: 0 });
+        gsap.set(".skill-card", { y: 50, opacity: 0 });
+        gsap.set(".exp-item", { x: 50, opacity: 0 });
+        gsap.set(".edu-card", { y: 50, opacity: 0 });
+        gsap.set(".project-card", { y: 50, opacity: 0 });
+        gsap.set(".pub-card", { y: 50, opacity: 0, scale: 0.95 });
+
+        // 2. PRELOADER ANIMATION
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            
+            tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+              .to('.loader-text', { opacity: 0, duration: 0.5 })
+              .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
+              .to('.content-wrapper', { 
+                  opacity: 1, 
+                  visibility: "visible", 
+                  duration: 0.5,
+                  onStart: () => { ScrollTrigger.refresh(); }
+              }, "-=0.3")
+              .from('.hero-label', { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
+              .from('.hero-name', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.3")
+              .from('.hero-role', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.6")
+              .from('.scroll-indicator', { opacity: 0, duration: 1 }, "-=0.3");
+              
+            // Animate About Section
+            gsap.to(".about-content", {
+                scrollTrigger: { trigger: "#about", start: "top 80%" },
+                x: 0, opacity: 1, duration: 0.8, ease: "power3.out"
+            });
+            gsap.to(".about-visual", {
+                scrollTrigger: { trigger: "#about", start: "top 80%" },
+                x: 0, opacity: 1, duration: 0.8, ease: "power3.out"
+            });
+              
+            // Animate Skills
+            gsap.to(".skill-card", {
+                scrollTrigger: { trigger: "#skills", start: "top 80%" },
+                y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out"
+            });
+
+            // Note: Marquee is now handled by CSS infinite loops, no GSAP trigger needed here
+
+            // Animate Experience
+            gsap.to(".exp-item", {
+                scrollTrigger: { trigger: "#experience", start: "top 80%", toggleActions: "play none none reverse" },
+                x: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out"
+            });
+
+            // Animate Education
+            gsap.to(".edu-card", {
+                scrollTrigger: { trigger: "#education", start: "top 85%", toggleActions: "play none none reverse" },
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.2, ease: "power3.out"
+            });
+
+            // Animate Projects
+            gsap.to(".project-card", {
+                scrollTrigger: { trigger: "#projects", start: "top 85%", toggleActions: "play none none reverse" },
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power3.out"
+            });
+
+            // Animate Publications
+            gsap.to(".pub-card", {
+                scrollTrigger: { trigger: "#publications", start: "top 85%", toggleActions: "play none none reverse" },
+                y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.2)"
+            });
+        });
+
+        // 3. THREE.JS BACKGROUND (White Particles for Dark Theme)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 700;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) { posArray[i] = (Math.random() - 0.5) * 15; }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        // Default to White Particles (Since default theme is Dark/Black)
+        const material = new THREE.PointsMaterial({ size: 0.03, color: 0xffffff, transparent: true, opacity: 0.4 });
+        const particlesMesh = new THREE.Points(particlesGeometry, material);
+        scene.add(particlesMesh);
+        camera.position.z = 3;
+
+        let mouseX = 0; let mouseY = 0;
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+            particlesMesh.rotation.y = elapsedTime * 0.05;
+            particlesMesh.rotation.x = mouseY * 0.2;
+            particlesMesh.rotation.y += mouseX * 0.2;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // 4. GSAP SCROLL ANIMATIONS
+        gsap.to(".ring-1", { rotate: 360, scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1 } });
+        gsap.to(".ring-2", { rotate: -360, scale: 0.8, scrollTrigger: { trigger: "body", start: "top top", end: "bottom bottom", scrub: 1.5 } });
+        gsap.to(".ring-3", { rotate: 180, scale: 1.5, opacity: 0, scrollTrigger: { trigger: "#skills", start: "top center", end: "bottom top", scrub: true } });
+
+        // 5. SKILL TAG COPY FUNCTION
+        const skillTags = document.querySelectorAll('.skill-tag');
+        skillTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const textToCopy = tag.textContent;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    const originalText = tag.textContent;
+                    tag.textContent = '[COPIED]';
+                    tag.style.borderColor = '#ffffff'; 
+                    tag.style.color = '#ffffff';
+                    tag.style.backgroundColor = '#333';
+                    showToast(`Copied: ${originalText}`);
+                    setTimeout(() => {
+                        tag.textContent = originalText;
+                        tag.style.borderColor = ''; 
+                        tag.style.color = '';
+                        tag.style.backgroundColor = '';
+                    }, 1000);
+                }).catch(err => console.error('Copy failed', err));
+            });
+        });
+    </script>
 </body>
 </html>
