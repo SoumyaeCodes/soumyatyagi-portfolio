@@ -43,19 +43,6 @@
             --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        /* LIGHT THEME */
-        body.theme-light {
-            --bg-color: #ffffff;
-            --bg-card: #f4f4f4;
-            --text-main: #000000;
-            --text-muted: #555555;
-            --accent-primary: #000000;
-            --accent-glow: rgba(0, 0, 0, 0.2);
-            --accent-secondary: #cccccc;
-            --accent-tertiary: #888888;
-            --crt-scanline: rgba(0, 0, 0, 0.06);
-        }
-
         html, body { overflow-x: hidden; width: 100%; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -64,7 +51,6 @@
             color: var(--text-main);
             font-family: var(--font-body);
             -webkit-font-smoothing: antialiased;
-            transition: background-color 0.5s, color 0.5s;
         }
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
@@ -80,17 +66,6 @@
             color: var(--text-main); opacity: 0.15; letter-spacing: 2px; z-index: 5;
             pointer-events: none; user-select: none; padding-top: 2rem;
         }
-
-        /* Theme Toggle */
-        .theme-btn {
-            position: fixed; top: 2rem; right: 2rem; z-index: 20000;
-            background: var(--bg-card); border: 2px solid var(--text-main);
-            color: var(--text-main); padding: 0.5rem 1rem; cursor: pointer;
-            transition: all 0.3s; font-family: var(--font-code);
-            text-transform: uppercase; font-weight: 700; border-radius: 4px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .theme-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
 
         /* Toast Notification */
         #toast-container { position: fixed; top: 5rem; right: 2rem; z-index: 20001; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
@@ -174,8 +149,6 @@
             border-radius: 4px;
         }
         
-        body.theme-light .nav-btn { background-color: rgba(255,255,255,0.8); }
-
         .nav-btn:hover { background: var(--text-main); color: var(--bg-color); transform: translateX(-5px); }
 
         /* Filters */
@@ -386,12 +359,6 @@
         <i class="fas fa-arrow-left"></i> Back to Main
     </a>
 
-    <!-- Theme Toggle -->
-    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
-        <i class="fas fa-sun"></i>
-        <span>B/W</span>
-    </button>
-
     <!-- CRT & BACKGROUND -->
     <div class="crt-overlay"></div>
     <div id="canvas-container"></div>
@@ -587,18 +554,6 @@
             sidebar.textContent = text;
         }, 100);
 
-        // Theme Toggle Logic
-        const themeBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        let particleMaterial;
-
-        themeBtn.addEventListener('click', () => {
-            body.classList.toggle('theme-light');
-            const isLight = body.classList.contains('theme-light');
-            themeBtn.querySelector('i').className = isLight ? 'fas fa-moon' : 'fas fa-sun';
-            if(particleMaterial) particleMaterial.color.setHex(isLight ? 0x000000 : 0xffffff);
-        });
-
         // =========================================
         // ARCHIVE RENDERING LOGIC
         // =========================================
@@ -701,24 +656,43 @@
         // =========================================
         // INITIALIZATION & ANIMATIONS
         // =========================================
+        const SESSION_KEY = 'soumyae_archive_visited_at';
+        const TIMEOUT_MS  = 30 * 60 * 1000; // 30 minutes
+
+        function hasActiveSession() {
+            const ts = sessionStorage.getItem(SESSION_KEY);
+            if (!ts) return false;
+            return (Date.now() - parseInt(ts)) < TIMEOUT_MS;
+        }
+
         window.addEventListener('load', () => {
-            // Loader Animation
-            const tl = gsap.timeline();
-            tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
-              .to('.loader-text', { opacity: 0, duration: 0.5 })
-              .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
-              .add(() => {
-                  renderProjects('all'); // Initial Render
-              }, "-=0.2");
+            const loader = document.querySelector('.loader');
+            const returning = hasActiveSession();
+
+            if (returning) {
+                // Skip loader
+                loader.style.display = 'none';
+                renderProjects('all');
+            } else {
+                // First visit — run loader, stamp session
+                sessionStorage.setItem(SESSION_KEY, Date.now());
+                const tl = gsap.timeline();
+                tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+                  .to('.loader-text', { opacity: 0, duration: 0.5 })
+                  .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
+                  .add(() => {
+                      renderProjects('all');
+                  }, '-=0.2');
+            }
 
             // Header Animation
             gsap.from(".page-header > *", {
-                y: 30, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out", delay: 1.8
+                y: 30, opacity: 0, duration: 1, stagger: 0.2, ease: "power3.out", delay: returning ? 0 : 1.8
             });
-            
+
             // Filter Buttons Animation
             gsap.from(".filter-btn", {
-                scale: 0.8, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.7)", delay: 2.2
+                scale: 0.8, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.7)", delay: returning ? 0.2 : 2.2
             });
 
             // Rings Parallax (Subtle)
@@ -739,7 +713,7 @@
         for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 15;
         particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
 
-        particleMaterial = new THREE.PointsMaterial({ size: 0.03, color: 0xffffff, transparent: true, opacity: 0.4 });
+        const particleMaterial = new THREE.PointsMaterial({ size: 0.03, color: 0xffffff, transparent: true, opacity: 0.4 });
         const particlesMesh = new THREE.Points(particlesGeometry, particleMaterial);
         scene.add(particlesMesh);
         camera.position.z = 3;

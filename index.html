@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soumyae Tyagi | AI Engineer & Data Scientist</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💻</text></svg>">
+    <title>Soumyae Tyagi | ML Engineer & Data Scientist</title>
+    <link rel="icon" type="image/png" href="icon.png">
 
 
     
@@ -48,24 +48,6 @@
             --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        /* LIGHT THEME (Applied via JS Class) */
-        body.theme-light {
-            /* OVERRIDES FOR WHITE MODE */
-            --bg-color: #ffffff;           /* Pure White */
-            --bg-card: #f4f4f4;            /* Light Gray */
-            --text-main: #000000;           /* Black */
-            --text-muted: #555555;          /* Dark Gray */
-            
-            --accent-primary: #000000;       /* Black */
-            --accent-glow: rgba(0, 0, 0, 0.2); /* Black Shadow */
-            
-            --accent-secondary: #cccccc;     /* Light Gray */
-            --accent-tertiary: #888888;    /* Medium Gray */
-            
-            --crt-scanline: rgba(0, 0, 0, 0.06); 
-            --crt-flicker: rgba(255, 255, 255, 0.05);
-        }
-
         html, body {
             overflow-x: hidden;
             width: 100%;
@@ -82,7 +64,6 @@
             color: var(--text-main);
             font-family: var(--font-body);
             -webkit-font-smoothing: antialiased;
-            transition: background-color 0.5s, color 0.5s; /* Smooth Theme Switch */
         }
 
         /* =========================================
@@ -104,39 +85,6 @@
             pointer-events: none; /* Click through */
             user-select: none;
             padding-top: 2rem;
-        }
-
-        /* =========================================
-           3. THEME TOGGLE BUTTON (TOP RIGHT)
-           ========================================= */
-        .theme-btn {
-            position: fixed;
-            top: 2rem;
-            right: 2rem;
-            z-index: 20000; /* Above CRT Overlay */
-            background: var(--bg-card);
-            border: 2px solid var(--text-main);
-            color: var(--text-main);
-            padding: 0.5rem 1rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: var(--font-code);
-            text-transform: uppercase;
-            font-weight: 700;
-            border-radius: 4px;
-            box-shadow: 0 0 10px rgba(255,255,255,0.1);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .theme-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-        }
-
-        .theme-btn:active {
-            transform: scale(0.95);
         }
 
         /* =========================================
@@ -494,28 +442,8 @@
             height: 100px; /* Fixed height for uniform strips */
             width: auto;
             object-fit: contain;
-            opacity: 0.4; /* More subtle by default */
-            filter: grayscale(100%) invert(1); /* Invert makes white logos black (for light theme) */
+            opacity: 0.7;
             transition: all 0.3s;
-        }
-        
-        /* Specific theme adjustment for logos to ensure they are visible */
-        body:not(.theme-light) .marquee-img {
-            /* Dark Theme: If logo is black, invert it to white. If colored, just grayscale. */
-            filter: grayscale(100%) brightness(0) invert(1); 
-        }
-        
-        body:not(.theme-light) .marquee-row:hover .marquee-img {
-            filter: none; /* Full color on hover in dark mode */
-        }
-
-        body.theme-light .marquee-img {
-            /* Light Theme: Grayscale colored logos */
-            filter: grayscale(100%);
-        }
-
-        body.theme-light .marquee-row:hover .marquee-img {
-            filter: none; /* Full color on hover in light mode */
         }
 
         .marquee-row:hover .marquee-img {
@@ -1058,12 +986,6 @@
     <!-- RANDOM LETTER SIDEBAR (DATA STREAM) -->
     <div id="random-letter-sidebar"></div>
 
-    <!-- THEME TOGGLE BUTTON (TOP RIGHT) -->
-    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
-        <i class="fas fa-sun"></i> <!-- Start with Sun (Switch to Light) since Default is Dark -->
-        <span>B/W</span>
-    </button>
-
     <!-- THE CRT SCANLINES OVERLAY -->
     <div class="crt-overlay"></div>
 
@@ -1084,7 +1006,7 @@
         <section id="hero">
             <p class="hero-label reveal-text">Portfolio v2.0</p>
             <h1 class="hero-name reveal-text">Soumyae<br><span>Tyagi</span></h1>
-            <p class="hero-role reveal-text">Data Engineer | Data Scientist | Machine Learning Specialist</p>
+            <p class="hero-role reveal-text">Data Scientist | Machine Learning Engineer</p>
             <div class="scroll-indicator">
                 <span class="scroll-text">Scroll to Explore</span>
                 <div class="scroll-line"></div>
@@ -1099,7 +1021,7 @@
                     <span class="section-label">01 // IDENTITY</span>
                     <h2 class="about-title">Behind Code</h2>
                     <div class="about-desc">
-                        <p>I am a passionate Data Engineer and Machine Learning Specialist dedicated to building intelligent systems that solve real-world problems. With a strong foundation in machine learning and Data engineering, I bridge gap between theoretical research and scalable production applications.</p>
+                        <p>I am a passionate Data Scientist and Machine Learning Engineer dedicated to building intelligent systems that solve real-world problems. With a strong foundation in machine learning and data science, I bridge the gap between theoretical research and scalable production applications.</p>
                         <br>
                         <p>My work focuses on optimizing neural networks, analyzing complex datasets, and deploying robust cloud solutions. I am constantly exploring frontiers of MLOps and LLM's.</p>
                     </div>
@@ -1532,7 +1454,7 @@
                     
                     <div class="pub-meta">
                         <span class="pub-author">Soumyae Tyagi et al.</span>
-                        <span>Computers and Electrical Engineering | 2022 | 120+ citations</span>
+                        <span>Computers and Electrical Engineering | 2022 | 130+ citations</span>
                     </div>
 
                     <div class="pub-abstract">
@@ -1555,12 +1477,12 @@
                 <h2 class="contact-title">Let's Build Intelligence</h2>
                 
                 <a href="mailto:soumyae663@gmail.com" class="contact-btn">Send Email</a>
-                <a href="Soumyae_Tyagi_Resume.pdf" class="contact-btn" download>Download Resume</a>
+                <a href="Soumyae_Tyagi_Resume.pdf" class="contact-btn" target="_blank" rel="noopener noreferrer">View Resume</a>
 
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/soumyae-tyagi/"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/SoumyaeCodes"><i class="fab fa-github"></i></a>
-                    <a href="https://scholar.google.com/citations?user=TYOrmmkAAAAJ&hl=en&oi=ao"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://www.linkedin.com/in/soumyae-tyagi/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/SoumyaeCodes" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                    <a href="https://scholar.google.com/citations?user=TYOrmmkAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i></a>
 
                     <!-- <a href="#"><i class="fas fa-envelope"></i></a> -->
                 </div>
@@ -1618,35 +1540,6 @@
         // Update every 100ms to create a "decoding" effect
         setInterval(updateSidebar, 100);
 
-        // =========================================
-        // THEME TOGGLE LOGIC
-        // =========================================
-        const themeBtn = document.getElementById('theme-toggle');
-        const themeIcon = themeBtn.querySelector('i');
-        const body = document.body;
-
-        themeBtn.addEventListener('click', () => {
-            // Toggle Class
-            body.classList.toggle('theme-light');
-
-            // Update Icon & Label logic
-            if (body.classList.contains('theme-light')) {
-                // Switched to LIGHT MODE.
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-                
-                // Particles must be BLACK to be seen on White BG.
-                material.color.setHex(0x000000); 
-            } else {
-                // Switched to DARK MODE (Default).
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-                
-                // Particles must be WHITE to be seen on Black BG.
-                material.color.setHex(0xffffff); 
-            }
-        });
-
         // 1. FIX: Immediately set to animation start states
         gsap.set(".about-content", { x: -50, opacity: 0 });
         gsap.set(".about-visual", { x: 50, opacity: 0 });
@@ -1657,22 +1550,52 @@
         gsap.set(".pub-card", { y: 50, opacity: 0, scale: 0.95 });
 
         // 2. PRELOADER ANIMATION
+        const SESSION_KEY = 'soumyae_visited_at';
+        const SCROLL_KEY  = 'soumyae_scroll';
+        const TIMEOUT_MS  = 30 * 60 * 1000; // 30 minutes
+
+        function hasActiveSession() {
+            const ts = sessionStorage.getItem(SESSION_KEY);
+            if (!ts) return false;
+            return (Date.now() - parseInt(ts)) < TIMEOUT_MS;
+        }
+
         window.addEventListener('load', () => {
-            const tl = gsap.timeline();
-            
-            tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
-              .to('.loader-text', { opacity: 0, duration: 0.5 })
-              .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
-              .to('.content-wrapper', { 
-                  opacity: 1, 
-                  visibility: "visible", 
-                  duration: 0.5,
-                  onStart: () => { ScrollTrigger.refresh(); }
-              }, "-=0.3")
-              .from('.hero-label', { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
-              .from('.hero-name', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.3")
-              .from('.hero-role', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.6")
-              .from('.scroll-indicator', { opacity: 0, duration: 1 }, "-=0.3");
+            const loader = document.querySelector('.loader');
+            const returning = hasActiveSession();
+
+            if (returning) {
+                // Skip loader — restore scroll position
+                loader.style.display = 'none';
+                gsap.set('.content-wrapper', { opacity: 1, visibility: 'visible' });
+                ScrollTrigger.refresh();
+                const savedScroll = sessionStorage.getItem(SCROLL_KEY);
+                if (savedScroll) {
+                    window.scrollTo({ top: parseInt(savedScroll), behavior: 'instant' });
+                }
+            } else {
+                // First visit — run loader, stamp session
+                sessionStorage.setItem(SESSION_KEY, Date.now());
+                const tl = gsap.timeline();
+                tl.to('.loader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+                  .to('.loader-text', { opacity: 0, duration: 0.5 })
+                  .to('.loader', { y: '-100%', duration: 0.8, ease: 'expo.inOut' })
+                  .to('.content-wrapper', {
+                      opacity: 1,
+                      visibility: 'visible',
+                      duration: 0.5,
+                      onStart: () => { ScrollTrigger.refresh(); }
+                  }, '-=0.3')
+                  .from('.hero-label', { y: 20, opacity: 0, duration: 0.5 }, '-=0.3')
+                  .from('.hero-name', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3')
+                  .from('.hero-role', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+                  .from('.scroll-indicator', { opacity: 0, duration: 1 }, '-=0.3');
+            }
+
+            // Save scroll position before navigating away
+            window.addEventListener('beforeunload', () => {
+                sessionStorage.setItem(SCROLL_KEY, window.scrollY);
+            });
               
             // Animate About Section
             gsap.to(".about-content", {
